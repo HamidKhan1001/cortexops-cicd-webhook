@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CortexOps - AI Code Review Dashboard</title>
+    <!-- Use elegant Outfit font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <span class="logo-icon">🤖</span>
+                <h1 class="logo-text">Cortex<span>Ops</span></h1>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-tab="status">
+                    <span class="btn-icon">⚡</span> Dashboard Status
+                </button>
+                <button class="nav-btn" data-tab="playground">
+                    <span class="btn-icon">🧪</span> Code Playground
+                </button>
+                <button class="nav-btn" data-tab="sandbox">
+                    <span class="btn-icon">🛡️</span> Secure Sandbox
+                </button>
+                <button class="nav-btn" data-tab="logs">
+                    <span class="btn-icon">📂</span> PR Reviews & Logs
+                </button>
+            </nav>
+            <div class="user-profile">
+                <div class="profile-avatar">HK</div>
+                <div class="profile-info">
+                    <p class="profile-name">HamidKhan1001</p>
+                    <p class="profile-role">Owner Account</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Window Area -->
+        <main class="main-content">
+            <!-- TAB: Status Dashboard -->
+            <section id="status-tab" class="tab-panel active">
+                <header class="tab-header">
+                    <h2>System Overview</h2>
+                    <p>Current health status of all CortexOps modules and Docker runtimes.</p>
+                </header>
+                <div class="grid-layout">
+                    <!-- Status Cards -->
+                    <div class="status-card glass" id="gateway-status">
+                        <h3>Webhook Gateway</h3>
+                        <div class="indicator-group">
+                            <span class="indicator active"></span>
+                            <span class="status-label">Online</span>
+                        </div>
+                        <p class="card-details">Listening on port 8000 for GitHub Pull Request webhook triggers.</p>
+                    </div>
+
+                    <div class="status-card glass" id="engine-status">
+                        <h3>Orchestration Engine</h3>
+                        <div class="indicator-group">
+                            <span class="indicator active"></span>
+                            <span class="status-label">Ready</span>
+                        </div>
+                        <p class="card-details">Google Antigravity SDK wrapper executing gemini-1.5-pro and qwen2.5.</p>
+                    </div>
+
+                    <div class="status-card glass" id="sandbox-status">
+                        <h3>Secure Sandbox</h3>
+                        <div class="indicator-group">
+                            <span class="indicator active" id="sandbox-indicator"></span>
+                            <span class="status-label" id="sandbox-label">Checking...</span>
+                        </div>
+                        <p class="card-details" id="sandbox-details">Docker daemon running and base container images initialized.</p>
+                    </div>
+
+                    <div class="status-card glass" id="compiler-status">
+                        <h3>Canvas Compiler</h3>
+                        <div class="indicator-group">
+                            <span class="indicator active"></span>
+                            <span class="status-label">Ready</span>
+                        </div>
+                        <p class="card-details">Converts analysis segments into structured Obsidian Canvas matrices.</p>
+                    </div>
+                </div>
+
+                <!-- Simulation Trigger Area -->
+                <div class="action-bar glass">
+                    <div class="action-text">
+                        <h3>Simulate Webhook PR Flow</h3>
+                        <p>Trigger a background code review sequence simulating a newly opened Pull Request.</p>
+                    </div>
+                    <button class="action-btn" id="simulate-btn">Trigger Mock PR Event</button>
+                </div>
+            </section>
+
+            <!-- TAB: Code Playground -->
+            <section id="playground-tab" class="tab-panel">
+                <header class="tab-header">
+                    <h2>Analysis Playground</h2>
+                    <p>Input a code snippet to run structural evaluation and generate an interactive canvas preview.</p>
+                </header>
+                <div class="playground-layout">
+                    <div class="editor-pane glass">
+                        <div class="pane-header">
+                            <h3>Editor Source</h3>
+                            <input type="text" id="playground-filename" value="utils.py" class="filename-input">
+                        </div>
+                        <textarea id="playground-code" class="code-editor" placeholder="Write code snippet to analyze..."></textarea>
+                        <button class="run-btn" id="playground-analyze-btn">Analyze Script</button>
+                    </div>
+                    
+                    <div class="preview-pane glass">
+                        <div class="pane-header">
+                            <h3>Interactive Canvas Layout</h3>
+                        </div>
+                        <div class="canvas-viewport" id="canvas-viewer">
+                            <p class="viewport-placeholder">Submit code to compile and render coordinate boxes...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: Secure Sandbox -->
+            <section id="sandbox-tab" class="tab-panel">
+                <header class="tab-header">
+                    <h2>Secure Sandbox Console</h2>
+                    <p>Safely run arbitrary Python scripts inside a network-isolated Docker sandbox.</p>
+                </header>
+                <div class="sandbox-layout">
+                    <div class="editor-pane glass">
+                        <div class="pane-header">
+                            <h3>Sandbox Python Code</h3>
+                        </div>
+                        <textarea id="sandbox-code" class="code-editor" placeholder="Write Python script to test..."></textarea>
+                        <div class="exec-controls">
+                            <input type="text" id="sandbox-command" value="python3 solution.py" class="cmd-input">
+                            <button class="run-btn" id="sandbox-run-btn">Run Safely</button>
+                        </div>
+                    </div>
+                    <div class="console-pane glass">
+                        <div class="pane-header">
+                            <h3>Console Output</h3>
+                        </div>
+                        <pre class="console-terminal" id="sandbox-console">Terminal logs will stream here...</pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: PR Reviews & Logs -->
+            <section id="logs-tab" class="tab-panel">
+                <header class="tab-header">
+                    <h2>Analysis Event Log</h2>
+                    <p>Recent automated review comments and generated Obsidian Canvas specifications.</p>
+                </header>
+                <div class="logs-layout" id="logs-list">
+                    <p class="viewport-placeholder">No pipeline executions logged yet. Trigger a simulated PR or pull request event.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
